@@ -46,14 +46,19 @@ export class AuthService {
   private async issueTokens(adminId: number, username: string, role: string) {
     const payload: AdminJwtPayload = { adminId, username, role };
 
+    // jsonwebtoken 9.x expects branded `ms.StringValue` for `expiresIn`;
+    // наш env — обычная строка, на рантайме это эквивалентно, поэтому кастуем.
+    const accessTtl = (process.env.JWT_ACCESS_TTL || '15m') as unknown as number;
+    const refreshTtl = (process.env.JWT_REFRESH_TTL || '7d') as unknown as number;
+
     const accessToken = await this.jwt.signAsync(payload, {
       secret: process.env.JWT_SECRET,
-      expiresIn: process.env.JWT_ACCESS_TTL || '15m',
+      expiresIn: accessTtl,
     });
 
     const refreshToken = await this.jwt.signAsync(payload, {
       secret: process.env.JWT_SECRET,
-      expiresIn: process.env.JWT_REFRESH_TTL || '7d',
+      expiresIn: refreshTtl,
     });
 
     return { accessToken, refreshToken, admin: payload };

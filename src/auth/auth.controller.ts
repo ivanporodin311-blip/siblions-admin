@@ -6,6 +6,7 @@ import {
   Post,
   Req,
   Res,
+  UnauthorizedException,
   UseGuards,
 } from '@nestjs/common';
 import { Request, Response } from 'express';
@@ -57,7 +58,7 @@ export class AuthController {
   ) {
     const refreshToken = req.cookies?.admin_refresh_token;
     if (!refreshToken) {
-      throw new Error('Refresh token отсутствует');
+      throw new UnauthorizedException('Refresh token отсутствует');
     }
     const { accessToken, refreshToken: newRefresh, admin } =
       await this.auth.refresh(refreshToken);

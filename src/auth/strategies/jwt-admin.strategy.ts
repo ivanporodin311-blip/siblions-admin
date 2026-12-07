@@ -9,7 +9,8 @@ export class JwtAdminStrategy extends PassportStrategy(Strategy, 'jwt-admin') {
   constructor(private readonly admins: AdminsService) {
     super({
       jwtFromRequest: ExtractJwt.fromExtractors([
-        (req: { cookies?: Record<string, string> }) => req?.cookies?.admin_token,
+        (req: { cookies?: Record<string, string> }): string | null =>
+          req?.cookies?.admin_token ?? null,
       ]),
       secretOrKey: process.env.JWT_SECRET || 'dev_secret',
       ignoreExpiration: false,
