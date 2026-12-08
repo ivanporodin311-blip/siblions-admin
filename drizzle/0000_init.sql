@@ -166,54 +166,66 @@ CREATE TABLE IF NOT EXISTS "user_achievements" (
 
 -- =============================================================================
 -- Внешние ключи
+-- ВАЖНО: PostgreSQL не поддерживает `ADD CONSTRAINT IF NOT EXISTS`.
+-- Поэтому паттерн: DROP CONSTRAINT IF EXISTS + ADD CONSTRAINT — идемпотентно.
 -- =============================================================================
+ALTER TABLE "users" DROP CONSTRAINT IF EXISTS "users_current_level_id_levels_id_fk";
 ALTER TABLE "users"
-  ADD CONSTRAINT IF NOT EXISTS "users_current_level_id_levels_id_fk"
+  ADD CONSTRAINT "users_current_level_id_levels_id_fk"
   FOREIGN KEY ("current_level_id") REFERENCES "public"."levels"("id")
   ON DELETE set null ON UPDATE no action;
 
+ALTER TABLE "events" DROP CONSTRAINT IF EXISTS "events_organizer_id_users_id_fk";
 ALTER TABLE "events"
-  ADD CONSTRAINT IF NOT EXISTS "events_organizer_id_users_id_fk"
+  ADD CONSTRAINT "events_organizer_id_users_id_fk"
   FOREIGN KEY ("organizer_id") REFERENCES "public"."users"("id")
   ON DELETE set null ON UPDATE no action;
 
+ALTER TABLE "registrations" DROP CONSTRAINT IF EXISTS "registrations_user_id_users_id_fk";
 ALTER TABLE "registrations"
-  ADD CONSTRAINT IF NOT EXISTS "registrations_user_id_users_id_fk"
+  ADD CONSTRAINT "registrations_user_id_users_id_fk"
   FOREIGN KEY ("user_id") REFERENCES "public"."users"("id")
   ON DELETE cascade ON UPDATE no action;
 
+ALTER TABLE "registrations" DROP CONSTRAINT IF EXISTS "registrations_event_id_events_id_fk";
 ALTER TABLE "registrations"
-  ADD CONSTRAINT IF NOT EXISTS "registrations_event_id_events_id_fk"
+  ADD CONSTRAINT "registrations_event_id_events_id_fk"
   FOREIGN KEY ("event_id") REFERENCES "public"."events"("id")
   ON DELETE cascade ON UPDATE no action;
 
+ALTER TABLE "points_history" DROP CONSTRAINT IF EXISTS "points_history_user_id_users_id_fk";
 ALTER TABLE "points_history"
-  ADD CONSTRAINT IF NOT EXISTS "points_history_user_id_users_id_fk"
+  ADD CONSTRAINT "points_history_user_id_users_id_fk"
   FOREIGN KEY ("user_id") REFERENCES "public"."users"("id")
   ON DELETE cascade ON UPDATE no action;
 
+ALTER TABLE "points_history" DROP CONSTRAINT IF EXISTS "points_history_event_id_events_id_fk";
 ALTER TABLE "points_history"
-  ADD CONSTRAINT IF NOT EXISTS "points_history_event_id_events_id_fk"
+  ADD CONSTRAINT "points_history_event_id_events_id_fk"
   FOREIGN KEY ("event_id") REFERENCES "public"."events"("id")
   ON DELETE set null ON UPDATE no action;
 
+ALTER TABLE "points_history" DROP CONSTRAINT IF EXISTS "points_history_registration_id_registrations_id_fk";
 ALTER TABLE "points_history"
-  ADD CONSTRAINT IF NOT EXISTS "points_history_registration_id_registrations_id_fk"
+  ADD CONSTRAINT "points_history_registration_id_registrations_id_fk"
   FOREIGN KEY ("registration_id") REFERENCES "public"."registrations"("id")
   ON DELETE set null ON UPDATE no action;
 
+ALTER TABLE "orders" DROP CONSTRAINT IF EXISTS "orders_user_id_users_id_fk";
 ALTER TABLE "orders"
-  ADD CONSTRAINT IF NOT EXISTS "orders_user_id_users_id_fk"
+  ADD CONSTRAINT "orders_user_id_users_id_fk"
   FOREIGN KEY ("user_id") REFERENCES "public"."users"("id")
   ON DELETE cascade ON UPDATE no action;
 
+ALTER TABLE "orders" DROP CONSTRAINT IF EXISTS "orders_product_id_products_id_fk";
 ALTER TABLE "orders"
-  ADD CONSTRAINT IF NOT EXISTS "orders_product_id_products_id_fk"
+  ADD CONSTRAINT "orders_product_id_products_id_fk"
   FOREIGN KEY ("product_id") REFERENCES "public"."products"("id")
   ON DELETE restrict ON UPDATE no action;
 
+ALTER TABLE "user_achievements" DROP CONSTRAINT IF EXISTS "user_achievements_user_id_users_id_fk";
 ALTER TABLE "user_achievements"
-  ADD CONSTRAINT IF NOT EXISTS "user_achievements_user_id_users_id_fk"
+  ADD CONSTRAINT "user_achievements_user_id_users_id_fk"
   FOREIGN KEY ("user_id") REFERENCES "public"."users"("id")
   ON DELETE cascade ON UPDATE no action;
 
